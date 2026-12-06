@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Gera projetos/*.html a partir dos dados abaixo. Rode: python3 gerar.py"""
 import re, html
-V = "10"  # versão do CSS: suba a cada mudança para furar o cache do navegador
+V = "11"  # versão do CSS: suba a cada mudança para furar o cache do navegador
 idx = open("index.html").read()
 ARQ = re.search(r'(<div class="arch">.*?</ol>)', idx, re.S).group(1)
 
@@ -82,7 +82,8 @@ P = [
   frase="Toda a prefeitura num só contato de WhatsApp: o cidadão conta uma vez, por texto ou áudio, e todos os órgãos certos ficam sabendo.",
   nums=[("3º","lugar no hackathon"),("5","pessoas no time"),("20","serviços no protótipo Onde Resolvo"),("13/20","acertos só com regras")],
   capa=("drina-produto.jpg","Ilustração do produto com dados fictícios: a conversa no WhatsApp e o painel único da cidade, com a fila por prioridade."),
-  links=[("Testar o Onde Resolvo","../demos/onde-resolvo.html")],
+  links=[("Ver protótipo","https://www.figma.com/proto/4fstiq2aVSV9fpi2kjgBRu/Drina-%C2%B7-Design-System-e-Prot%C3%B3tipo-WhatsApp?node-id=81-238&amp;scaling=contain&amp;content-scaling=fixed&amp;page-id=80%3A123"),("Testar o Onde Resolvo","../demos/onde-resolvo.html")],
+  prototipo=("https://www.figma.com/embed?embed_host=share&amp;url=https%3A%2F%2Fwww.figma.com%2Fproto%2F4fstiq2aVSV9fpi2kjgBRu%2FDrina-%25C2%25B7-Design-System-e-Prot%25C3%25B3tipo-WhatsApp%3Fnode-id%3D81-238%26scaling%3Dcontain%26content-scaling%3Dfixed%26page-id%3D80%253A123","Protótipo navegável no Figma: a conversa da DRINA no WhatsApp, com o design system do projeto."),
   blocos=[
    ("O problema","<p>Quem mais precisa da prefeitura (idosos, quem tem pouco tempo) não vai baixar oito aplicativos. E cada órgão recebe o mesmo problema várias vezes, sem saber que outro já recebeu.</p>"),
    ("A proposta","<p>Um contato só, no canal que a pessoa já usa. A IA transcreve, classifica e pergunta o que falta; um núcleo de unificação junta relatos repetidos, avisa todos os órgãos envolvidos e devolve o status. O mapa do briefing reaproveita os dados do Árvore Segura.</p>"),
@@ -118,6 +119,9 @@ for i,p in enumerate(P):
     for t,b in p["blocos"]:
         if b == "FULL": o.append(f'<section class="bloco" id="sistema" style="display:block"><h2 style="margin-bottom:20px">{t}</h2>{ARQ}</section>')
         else: o.append(f'<section class="bloco"><h2>{t}</h2><div>{b}</div></section>')
+    if p.get("prototipo"):
+        u,cap=p["prototipo"]
+        o.append(f'<section class="bloco"><h2>Protótipo no Figma</h2><figure class="prototipo"><iframe src="{u}" title="Protótipo da DRINA no Figma" loading="lazy" allowfullscreen></iframe><figcaption>{cap}</figcaption></figure></section>')
     if p.get("galeria"):
         o.append('<section class="bloco"><h2>Imagens</h2><div class="gal">'+"".join(f'<figure class="{c}"><img src="../assets/img/{f}" alt="{html.escape(cap)}" loading="lazy"><figcaption>{cap}</figcaption></figure>' for f,cap,c in p["galeria"])+'</div></section>')
     pap = f'<div><span class="papel p-fiz">Fiz</span><p>{p["fiz"]}</p></div>' + (f'<div><span class="papel p-dirigi">Dirigi IA e validei</span><p>{p["dirigi"]}</p></div>' if p["dirigi"] else "")
