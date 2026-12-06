@@ -8,9 +8,9 @@
 <script>try{var t=localStorage.getItem('tema');if(t)document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=9"></head><body>
+<link rel="stylesheet" href="assets/style.css?v=10"></head><body>
 <a class="skip" href="#projetos">Pular para projetos</a>
-<nav><div class="wrap"><a class="me" href="#">Eduardo Bramé</a><a href="#projetos">Projetos</a><a href="#sobre">Sobre</a><a href="#sistema">Arquitetura</a><a class="ct" href="#contato">Contato</a><button id="tema" aria-label="Alternar tema claro/escuro">◐</button></div></nav>
+<nav aria-label="Principal"><div class="wrap"><a class="me" href="#">Eduardo Bramé</a><a href="#projetos">Projetos</a><a href="#front-end">Front-end</a><a href="#sobre">Sobre</a><a href="#sistema">Arquitetura</a><a class="ct" href="#contato">Contato</a><button id="tema" aria-label="Alternar tema claro/escuro">◐</button></div></nav>
 
 <main class="wrap">
 <header class="hero">
@@ -20,7 +20,7 @@
   <p class="lead">Limpo e modelo o dado, monto a camada de IA e meço se ela acerta. Estagiário de IA na TCS, Análise e Desenvolvimento de Sistemas na PUC-PR.</p>
   <div class="ctas"><a class="btn" href="#raiox">Ver projeto vitrine →</a><a href="https://www.linkedin.com/in/eduardobrame/">LinkedIn</a><a href="https://github.com/EduardoBrame">GitHub</a></div>
  </div>
- <div class="foto"><img src="assets/eduardo.jpg" alt="Eduardo Bramé" width="260" height="260" fetchpriority="high"></div>
+ <div class="foto"><img src="assets/eduardo.jpg" alt="Foto de Eduardo Bramé" width="260" height="260" fetchpriority="high"></div>
 </header>
 <div class="provas" aria-label="Destaques dos projetos">
  <a href="projetos/raio-x.html"><small>Raio-X Comercial</small><b>595 empresas</b>analisadas com dados da CVM</a>
@@ -102,6 +102,29 @@
  </div>
 </section>
 
+<section id="front-end">
+ <div class="kicker">Front-end e webdesign</div><h2>Do Figma ao código</h2>
+ <p class="sub">Projetos autorais de estudo: desenho no Figma, depois transformo em página responsiva e acessível. Design e primeira versão do código são meus; a refatoração para o padrão atual foi feita com Claude Code sob a minha direção, revisada por mim.</p>
+ <div class="grid">
+ <article class="card fiz rv">
+  <a class="thumb" href="https://eduardobrame.github.io/Seu-Capivara-Landing-page/" tabindex="-1" aria-hidden="true"><img src="assets/img/capivara-thumb.jpg" alt="" width="800" height="500" loading="lazy"></a>
+  <span class="papel p-fiz">Fiz</span><span class="cat">React + Vite</span>
+  <h3><a href="https://eduardobrame.github.io/Seu-Capivara-Landing-page/">Seu Capivara: loja fictícia em React</a></h3>
+  <p class="res">Landing page com componentes, sacola com estado (useReducer + Context), CEP com validação, animações que respeitam quem pede menos movimento e testes automatizados.</p>
+  <div class="tags"><span class="tag">React</span><span class="tag">CSS Modules</span><span class="tag">Vitest</span><span class="tag">acessibilidade</span></div>
+  <p class="links-projeto"><a href="https://github.com/EduardoBrame/Seu-Capivara-Landing-page">Código</a> · <a href="https://www.figma.com/design/Txooc5J1s5CqIN3YddP9G8?node-id=27-194">Figma</a></p>
+ </article>
+ <article class="card fiz rv">
+  <a class="thumb" href="https://eduardobrame.github.io/Benjour-landing-page/" tabindex="-1" aria-hidden="true"><img src="assets/img/benjor-thumb.jpg" alt="" width="800" height="500" loading="lazy"></a>
+  <span class="papel p-fiz">Fiz</span><span class="cat">HTML, CSS e JS puros</span>
+  <h3><a href="https://eduardobrame.github.io/Benjour-landing-page/">Benjor: loja de skate responsiva</a></h3>
+  <p class="res">Do styleguide ao site: HTML semântico, CSS com BEM e grade de 1, 2 e 4 colunas, imagens em WebP (27 MB para 1,1 MB) e JavaScript puro para menu, sacola e formulário.</p>
+  <div class="tags"><span class="tag">HTML</span><span class="tag">CSS Grid</span><span class="tag">JavaScript</span><span class="tag">responsivo</span></div>
+  <p class="links-projeto"><a href="https://github.com/EduardoBrame/Benjour-landing-page">Código</a> · <a href="https://www.figma.com/design/Txooc5J1s5CqIN3YddP9G8?node-id=14-122">Figma</a></p>
+ </article>
+ </div>
+</section>
+
 <section id="sobre" class="sobre rv">
  <div><div class="kicker">Sobre mim</div><h2>Do UX para dados e IA</h2></div>
  <p>Vim do UX, então começo pela pergunta de quem vai usar: que decisão isso precisa apoiar? Hoje respondo com dados e IA. Trato a sujeira da base como hipótese de negócio, modelo em SQL e ponho o LLM só onde ele ajuda, com o código conferindo os números. Uso agentes de IA para ir mais longe e digo, em cada projeto, o que fiz e o que dirigi e validei.</p>
@@ -110,8 +133,8 @@
 <section id="habilidades" class="rv">
  <div class="kicker">Sem enfeite</div><h2>O que eu faço, dirijo e estou aprendendo</h2>
  <div class="tw"><table>
-  <tr><th style="width:22%">Nível</th><th>Itens</th></tr>
-  <tr><td><span class="papel p-fiz">Faço e explico</span></td><td>SQL (views, CTE, COALESCE, NULLIF), Star Schema, PostgreSQL, imputação e regras de qualidade, avaliação de clustering, Python para análise, Git e terminal</td></tr>
+  <tr><th class="col-nivel" scope="col">Nível</th><th scope="col">Itens</th></tr>
+  <tr><td><span class="papel p-fiz">Faço e explico</span></td><td>SQL (views, CTE, COALESCE, NULLIF), Star Schema, PostgreSQL, imputação e regras de qualidade, avaliação de clustering, Python para análise, HTML semântico, CSS responsivo (Grid e Flexbox), JavaScript, React básico, Git e terminal</td></tr>
   <tr><td><span class="papel p-dirigi">Dirijo IA e valido</span></td><td>Camada de LLM com validação, roteamento de modelos por custo, Linux na Azure (VM, firewall, systemd), rede privada, revisão de segurança com agentes, coleta de dados públicos por API</td></tr>
   <tr><td><span class="papel p-est">Estudando agora</span></td><td>Docker, Terraform, CI/CD com GitHub Actions, orquestração de pipelines (Airflow), dbt</td></tr>
  </table></div>
@@ -170,7 +193,7 @@
 
 <section id="contato" class="contato rv">
  <div class="kicker">Contato</div><h2>Para trocar ideia sobre dados e IA</h2>
- <p class="sub" style="margin:0 auto">Gosto de conversar sobre dados, IA aplicada e como transformar os dois em produto.</p>
+ <p class="sub centro">Gosto de conversar sobre dados, IA aplicada e como transformar os dois em produto.</p>
  <div class="ctas"><a class="btn" href="mailto:galicianie@gmail.com">galicianie@gmail.com</a><a href="https://www.linkedin.com/in/eduardobrame/">LinkedIn</a><a href="https://github.com/EduardoBrame">GitHub</a><a href="https://medium.com/@galicianie/">Medium</a><a href="https://sites.google.com/view/portfolio-eduardo-brame/home">Dashboards antigos</a></div>
 </section>
 </main>

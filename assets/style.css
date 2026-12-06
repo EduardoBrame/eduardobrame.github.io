@@ -142,3 +142,10 @@ figure{margin:0}figcaption{font-size:14px;color:var(--mut);padding:10px 14px;bor
 .gal figure:only-child{grid-column:1/-1;max-width:760px}
 .thumb img[src*=cerebro]{object-fit:contain;background:var(--bg)}
 @media (max-width:640px){nav .wrap>a[href="#projetos"]{display:inline}}
+
+/* v10: seção de front-end e limpeza de estilos inline */
+.col-nivel{width:22%}
+.sub.centro{margin:0 auto}
+.links-projeto{position:relative;z-index:1;margin-top:12px;font-size:15px;color:var(--mut)}
+.links-projeto a{color:var(--txt)}
+#front-end .grid>.card:last-child{grid-column:auto}
